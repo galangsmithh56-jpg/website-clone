@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remon Cloud</title>
+
+<style>
+
+body{
+margin:0;
+font-family:monospace;
+background:#000;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* ANIME BACKGROUND */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url("https://i.imgur.com/3ZQ3Z9E.gif");
+background-size:cover;
+opacity:0.15;
+z-index:-1;
+}
+
+/* LOGIN */
+#login{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:6px;
+margin-right:10px;
+}
+
+button{
+background:#00ff00;
+border:none;
+padding:12px 20px;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* HACK SCREEN */
+
+#hack{
+display:none;
+color:#00ff00;
+padding:40px;
+}
+
+.progress{
+width:90%;
+height:15px;
+background:#222;
+margin-top:20px;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:red;
+}
+
+/* MAIN */
+
+#main{
+display:none;
+}
+
+/* NAVBAR */
+
+nav{
+background:#111;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+color:#00ff00;
+font-size:22px;
+font-weight:bold;
+}
+
+.menu a{
+color:#fff;
+margin-left:15px;
+text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h1{
+font-size:32px;
+}
+
+/* CARD */
+
+.container{
+padding:20px;
+}
+
+.card{
+background:#111;
+padding:25px;
+border-radius:10px;
+margin-bottom:20px;
+text-align:center;
+box-shadow:0 0 15px rgba(0,255,0,0.2);
+}
+
+.price{
+color:#00ff00;
+font-size:25px;
+margin:15px 0;
+}
+
+/* LIST */
+
+ul{
+text-align:left;
+}
+
+/* ANIME FLOAT */
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+.card{
+animation:float 3s infinite;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+
+<h1>Halo 👋</h1>
+<p>Nama anda siapa?</p>
+
+<div>
+<input id="nama" placeholder="Masukan nama anda">
+<button onclick="start()">Masuk</button>
+</div>
+
+</div>
+
+<!-- HACK SCREEN -->
+
+<div id="hack">
+
+<p id="text"></p>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="main">
+
+<nav>
+
+<div class="logo">Remon Cloud</div>
+
+<div class="menu">
+<a href="#">Hosting</a>
+<a href="#">Admin Panel</a>
+<a href="#">Jasa Dev</a>
+<a href="#">Jasteb</a>
+</div>
+
+</nav>
+
+<div class="hero">
+
+<h1>Remon Cloud Premium SA-MP</h1>
+<p>Anti DDoS • Uptime 24 Jam • Stabil & Aman</p>
+
+</div>
+
+<div class="container">
+
+<h2>MENU HOSTING</h2>
+
+<div class="card">
+<h3>Paket 1</h3>
+<p>RAM 2500 • CPU 75%</p>
+<p>20 Slot Player • Wine/Linux</p>
+<div class="price">5K</div>
+<button onclick="order('Hosting Paket 1 - 5K')">Order</button>
+</div>
+
+<div class="card">
+<h3>Paket 2</h3>
+<p>RAM 3000 • CPU 80%</p>
+<p>30 Slot Player • Wine/Linux</p>
+<div class="price">10K</div>
+<button onclick="order('Hosting Paket 2 - 10K')">Order</button>
+</div>
+
+<div class="card">
+<h3>Paket 3</h3>
+<p>RAM 3000 • CPU 85%</p>
+<p>50 Slot Player • Wine/Linux</p>
+<div class="price">15K</div>
+<button onclick="order('Hosting Paket 3 - 15K')">Order</button>
+</div>
+
+<div class="card">
+<h3>Paket 4</h3>
+<p>RAM 4500 • CPU 95%</p>
+<p>80 Slot Player • Wine/Linux</p>
+<div class="price">20K</div>
+<button onclick="order('Hosting Paket 4 - 20K')">Order</button>
+</div>
+
+<h2>ADMIN PANEL</h2>
+
+<div class="card">
+
+<h3>PUB</h3>
+
+<ul>
+<li>AMD EPYC MILAN</li>
+<li>Uptime 24/7</li>
+<li>RAM DDR4</li>
+<li>DDoS Protection</li>
+<li>Private File Save</li>
+<li>1Gbps Network</li>
+</ul>
+
+<div class="price">10K / bulan</div>
+
+<button onclick="order('Panel PUB - 10K')">Order</button>
+
+</div>
+
+<div class="card">
+
+<h3>PVT</h3>
+
+<ul>
+<li>Semua fitur PUB</li>
+<li>Prioritas Support</li>
+</ul>
+
+<div class="price">15K / bulan</div>
+
+<button onclick="order('Panel PVT - 15K')">Order</button>
+
+</div>
+
+<div class="card">
+
+<h3>PRIB</h3>
+
+<ul>
+<li>Semua fitur PVT</li>
+<li>Permanent</li>
+<li>Full uptime</li>
+</ul>
+
+<div class="price">50K Permanent</div>
+
+<button onclick="order('Panel PRIB - 50K')">Order</button>
+
+</div>
+
+<h2>JASA DEVELOPER</h2>
+
+<div class="card">
+
+<ul>
+<li>Pasang GM Inferno : 5K</li>
+<li>Rename Nama Server : 3K</li>
+<li>Rename Sampai Akar : 10K</li>
+<li>Pasang Textdraw : 3K - 5K</li>
+<li>Ganti Textdraw : 4K - 6K</li>
+<li>Hapus Textdraw / Mapping : 3K - 5K</li>
+<li>Pasang Mapping : 2K</li>
+<li>Pasang Filterscript : 3K - 10K</li>
+<li>Pasang CMD : 2K</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function start(){
+
+let nama = document.getElementById("nama").value
+
+if(nama==""){
+alert("Masukan nama dulu")
+return
+}
+
+document.getElementById("login").style.display="none"
+document.getElementById("hack").style.display="block"
+
+let text = document.getElementById("text")
+let bar = document.getElementById("bar")
+
+let pesan = [
+"Halo "+nama,
+"Kamu terjebak oleh website Remon Cloud",
+"Data kamu teretas...",
+"Foto foto kamu teretas...",
+"Email kamu kena hack...",
+"System Error...",
+"Access Hack Masuk..."
+]
+
+let i=0
+
+let interval=setInterval(()=>{
+
+if(i<pesan.length){
+text.innerHTML += pesan[i] + "<br>"
+i++
+}
+
+bar.style.width = (i/pesan.length*100)+"%"
+
+if(i==pesan.length){
+
+clearInterval(interval)
+
+setTimeout(()=>{
+document.getElementById("hack").style.display="none"
+document.getElementById("main").style.display="block"
+},2000)
+
+}
+
+},900)
+
+}
+
+function order(paket){
+
+let url = "https://wa.me/6289677477066?text=Halo saya ingin order "+paket
+
+window.open(url)
+
+}
+
+</script>
+
+</body>
+</html>
